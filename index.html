@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora CLT x PJ 2026 · quanto o PJ precisa faturar para empatar</title>
+<meta name="description" content="Compare CLT e PJ com as tabelas de 2026 (INSS, IR e Simples Nacional). Veja o valor que empata, por mês e por ano, com férias, 13º, FGTS e Fator R.">
+<meta name="theme-color" content="#201C18">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Calculadora CLT x PJ 2026">
+<meta property="og:description" content="Quanto o PJ precisa faturar para empatar com o CLT? Tabelas de 2026, férias, 13º, FGTS e Fator R.">
+<!-- og:image: ao publicar no domínio final, troque por URL absoluta (https://seudominio/.../img/og-image.png) -->
+<meta property="og:image" content="img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="pagina">
+
+  <header class="topo">
+    <p class="kicker">calculadora clt × pj<span class="cursor" aria-hidden="true">_</span></p>
+    <h1>Quanto o PJ precisa faturar para <span class="kw">empatar</span> com o CLT?</h1>
+  </header>
+
+  <main class="grade">
+
+    <!-- ============ entrada principal ============ -->
+    <form class="principal" id="form" novalidate autocomplete="off" aria-label="Dados da simulação">
+      <div class="modos" role="group" aria-label="De onde você parte">
+        <button type="button" id="modo-clt" aria-pressed="true">Parto de um salário CLT</button>
+        <button type="button" id="modo-pj" aria-pressed="false">Parto de um faturamento PJ</button>
+      </div>
+      <div class="campo grande" id="c-valor">
+        <label for="valor" id="l-valor">Salário bruto CLT por mês</label>
+        <div class="entrada"><span>R$</span><input id="valor" inputmode="decimal" placeholder="8.000,00" value="8.000,00" aria-describedby="d-valor e-valor"></div>
+        <span class="dica" id="d-valor">O que está na carteira, antes dos descontos.</span>
+        <p class="erro" id="e-valor" role="alert"></p>
+      </div>
+    </form>
+
+    <!-- ============ resultado ============ -->
+    <section class="resultado" id="resultado" aria-live="polite" aria-label="Resultado da comparação">
+      <div class="destaque" id="destaque"></div>
+      <label class="chave ferias">
+        <input type="checkbox" id="meses11">
+        <span class="t">PJ tira 30 dias de férias sem faturar</span>
+      </label>
+      <div class="lado" id="lado"></div>
+      <p class="estimativa"><b>Estimativa.</b> Tabelas oficiais de 2026, conferidas em 17/11/2026. Confirme com um contador.</p>
+    </section>
+
+    <!-- ============ ajustes (recolhidos) ============ -->
+    <details class="ajustes" id="ajustes">
+      <summary><span>Ajustar benefícios, contador e pró&#8209;labore</span><span class="resumo" id="resumo-ajustes">contador R$ 300 · pró-labore automático</span></summary>
+      <div class="corpo-ajustes">
+        <p class="bloco-titulo">Benefícios do CLT, por mês</p>
+        <div class="duplo">
+          <div class="campo" id="c-vr">
+            <label for="vr">VR / VA</label>
+            <div class="entrada"><span>R$</span><input id="vr" inputmode="decimal" placeholder="não tenho" aria-describedby="e-vr"></div>
+            <p class="erro" id="e-vr" role="alert"></p>
+          </div>
+          <div class="campo" id="c-saude">
+            <label for="saude">Plano de saúde</label>
+            <div class="entrada"><span>R$</span><input id="saude" inputmode="decimal" placeholder="não tenho" aria-describedby="e-saude"></div>
+            <p class="erro" id="e-saude" role="alert"></p>
+          </div>
+        </div>
+        <span class="dica dica-bloco">Pagos pela empresa. Entram na conta do CLT.</span>
+
+        <p class="bloco-titulo">Seu PJ</p>
+        <div class="duplo">
+          <div class="campo" id="c-contador">
+            <label for="contador">Contador por mês</label>
+            <div class="entrada"><span>R$</span><input id="contador" inputmode="decimal" value="300,00" aria-describedby="e-contador"></div>
+            <p class="erro" id="e-contador" role="alert"></p>
+          </div>
+          <div class="campo">
+            <label for="dep">Dependentes</label>
+            <div class="entrada"><select id="dep" aria-label="Dependentes no imposto de renda">
+              <option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option>
+            </select></div>
+          </div>
+        </div>
+        <span class="dica dica-bloco">R$ 300 é só um ponto de partida. Troque pelo valor do seu contador.</span>
+
+        <div class="campo" id="c-pl">
+          <label for="pl">Pró-labore por mês</label>
+          <div class="entrada"><span>R$</span><input id="pl" inputmode="decimal" placeholder="sugerido pela calculadora" aria-describedby="d-pl a-pl e-pl"></div>
+          <span class="dica" id="d-pl">Vazio: usamos o menor valor que deixa a empresa no Anexo III (Fator R de 28%).</span>
+          <span class="dica aviso-campo" id="a-pl" hidden></span>
+          <p class="erro" id="e-pl" role="alert"></p>
+        </div>
+
+        <label class="chave">
+          <input type="checkbox" id="fgts" checked>
+          <span class="t">Contar o FGTS na comparação<span class="dica">É dinheiro seu, mas fica preso na conta do FGTS.</span></span>
+        </label>
+      </div>
+    </details>
+
+    <!-- ============ avisos, detalhe e FAQ ============ -->
+    <div class="resto">
+      <div id="avisos"></div>
+
+      <details class="linha detalhe" id="detalhe">
+        <summary>Ver o detalhamento da conta</summary>
+        <div class="corpo" id="detalhe-corpo"></div>
+      </details>
+
+      <details class="linha">
+        <summary>Como a conta foi feita</summary>
+        <div class="txt">
+          <ul>
+            <li><b>Privacidade:</b> nada sai do seu navegador. A conta roda no seu aparelho, sem rede, cookies ou armazenamento.</li>
+            <li><b>CLT:</b> 11 meses de salário, 1 mês de férias com 1/3 e o 13º. INSS e IR de cada um calculados à parte. FGTS de 8% separado.</li>
+            <li><b>PJ:</b> microempresa de um sócio no Simples Nacional, Anexo III com Fator R de 28% ou mais, ou Anexo V se ficar abaixo. Faturamento igual todo mês: 12 meses faturados, ou 11 se você ligar a opção de 30 dias de férias sem faturar.</li>
+            <li><b>Líquido PJ:</b> faturamento menos DAS, INSS e IR do pró-labore e contador. O lucro distribuído entra isento.</li>
+            <li><b>Empate:</b> o menor valor, ao centavo, em que o total do ano de um lado alcança o do outro. Diferenças de alguns centavos vêm desse ajuste.</li>
+            <li><b>Férias no PJ:</b> não são pagas. Por isso mostramos quanto guardar por mês para tirar 30 dias sem ficar sem renda.</li>
+            <li><b>Estimativa:</b> usa as tabelas oficiais de 2026 (INSS, IR e Simples Nacional), conferidas em 17/11/2026. Não substitui a análise de quem conhece a sua situação.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="linha">
+        <summary>Por que não MEI?</summary>
+        <div class="txt">Desenvolvimento de software não está na lista de atividades permitidas ao MEI (Anexo XI da Resolução CGSN 140/2018). Por isso a conta usa uma microempresa no Simples Nacional.</div>
+      </details>
+      <details class="linha">
+        <summary>O que não está na conta</summary>
+        <div class="txt">
+          <ul>
+            <li>Declaração anual do IR (ajuste, restituição, outras rendas).</li>
+            <li>PJ acima de R$ 50 mil por mês (imposto sobre lucros da Lei 15.270/2025), empresa com menos de 12 meses e faturamento que varia.</li>
+            <li>Horas extras, PLR, bônus, vale-transporte, abono de férias, multa de 40% do FGTS, seguro-desemprego.</li>
+            <li>Custos de abrir e manter a empresa além do contador, e plano de saúde ou previdência pagos pelo PJ.</li>
+            <li>Retenções na nota (ISS, IR, INSS), ISS de sociedade de profissionais, empregados ou outros sócios na PJ e Lucro Presumido.</li>
+            <li>Reforma tributária e mudanças do Simples a partir de 2027.</li>
+            <li>Aposentadoria: o INSS do CLT e o do pró-labore dão direitos diferentes.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="linha">
+        <summary>De onde vêm os números</summary>
+        <div class="txt">
+          <ul>
+            <li><a href="https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026" rel="noopener noreferrer" target="_blank">Receita Federal · tabelas do IRPF 2026</a> e Lei 15.270/2025</li>
+            <li><a href="https://www.gov.br/inss/pt-br/direitos-e-deveres/inscricao-e-contribuicao/tabela-de-contribuicao-mensal" rel="noopener noreferrer" target="_blank">INSS · tabela de contribuição</a> e Portaria MPS/MF 13/2026</li>
+            <li><a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm" rel="noopener noreferrer" target="_blank">LC 123/2006 · Simples Nacional, Anexos III e V</a></li>
+            <li>Resolução CGSN 140/2018 · Fator R e lista de atividades do MEI</li>
+            <li>Lei 8.036/1990 · FGTS</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </main>
+
+  <footer>
+    <p>feito por <span class="marca"><span class="at">@</span>dioaugusto<span class="tld">.dev</span></span> · hospedado na <a href="https://www.hostgator.com.br/53314.html" rel="sponsored noopener noreferrer" target="_blank">HostGator</a></p>
+  </footer>
+</div>
+
+<noscript><div class="pagina"><div class="aviso">Esta calculadora precisa de JavaScript ligado. Nada é enviado para fora do seu navegador.</div></div></noscript>
+<script src="js/calc.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
